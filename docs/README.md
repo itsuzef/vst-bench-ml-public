@@ -5,6 +5,7 @@
 3. [Choose render options and read the outputs](USAGE.md).
 4. [Resolve common setup and verification errors](TROUBLESHOOTING.md).
 5. [Work through candidate parameter-label reuse](examples/reuse-table/README.md).
+6. [Transfer a dataset in bounded parts and verify the reconstruction](INTEROP.md#chunked-dataset-export).
 
 For the revised native macOS Vital Volume all-kept workflow, see the
 [pinned companion guide](https://github.com/itsuzef/vst-bench-dataset-host-public/blob/7a24c962cd67e90765fa1ae5d12be275df4405ae/docs/VITAL.md).

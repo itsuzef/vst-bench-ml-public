@@ -12,7 +12,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from . import attempts, batch, export, identity, interop, introspect, provenance, quality, sampling, seeding, signing
+from . import attempts, batch, chunks, export, identity, interop, introspect, provenance, quality, sampling, seeding, signing
 from .client import TestHostClient, TestHostError
 from .midi_signals import signal_names
 
@@ -308,14 +308,19 @@ def cmd_verify(args: argparse.Namespace) -> None:
 
 
 def cmd_export(args: argparse.Namespace) -> None:
-    if not args.ro_crate and not args.prov:
-        raise SystemExit("choose --ro-crate DIR and/or --prov FILE")
+    if args.chunk_bytes is not None and not args.chunks:
+        raise SystemExit("--chunk-bytes requires --chunks")
+    if not args.ro_crate and not args.prov and not args.chunks:
+        raise SystemExit("choose --ro-crate DIR, --prov FILE, or --chunks DIR")
     try:
+        if args.chunks:
+            size = chunks.DEFAULT_CHUNK_BYTES if args.chunk_bytes is None else args.chunk_bytes
+            print(f"wrote chunked tar dataset: {chunks.write_chunks(args.manifest, args.chunks, size)}")
         if args.ro_crate:
             print(f"wrote RO-Crate 1.1: {interop.write_ro_crate(args.manifest, args.ro_crate, license=args.license)}")
         if args.prov:
             print(f"wrote W3C PROV-JSON: {interop.write_prov(args.manifest, args.prov)}")
-    except (provenance.IntegrityError, KeyError, TypeError) as exc:
+    except (provenance.IntegrityError, KeyError, TypeError, OSError) as exc:
         raise SystemExit(str(exc)) from exc
 
 
@@ -377,12 +382,14 @@ def build_parser() -> argparse.ArgumentParser:
     sign.set_defaults(func=cmd_sign)
 
     exporter = sub.add_parser(
-        "export", help="export provenance as RO-Crate and/or W3C PROV",
-        description="Project a verified dataset's manifest and ledgers into standard provenance formats.",
+        "export", help="export provenance or a chunked dataset",
+        description="Export a verified dataset as split tar, RO-Crate or W3C PROV.",
     )
     exporter.add_argument("--manifest", required=True)
     exporter.add_argument("--ro-crate", help="new directory: the dataset copied under dataset/ plus ro-crate-metadata.json")
     exporter.add_argument("--prov", help="new file for a W3C PROV-JSON document")
+    exporter.add_argument("--chunks", help="new directory for ordered tar parts and SHA256SUMS")
+    exporter.add_argument("--chunk-bytes", type=int, help="maximum bytes per tar part (default: 64 MiB)")
     exporter.add_argument("--license", help="licence URL for the crate; if omitted the crate says none is stated")
     exporter.set_defaults(func=cmd_export)
 

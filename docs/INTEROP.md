@@ -62,3 +62,30 @@ The exports were checked with independent tools: `rocrate-validator` (profile
 rocrate-validator validate -p ro-crate-1.1 -l required crate
 python -c "from prov.model import ProvDocument as D; print(D.deserialize('prov.json', format='json').serialize(format='provn'))"
 ```
+
+## Chunked dataset export
+
+The development CLI can write a verified core dataset as a single uncompressed POSIX tar stream split into numbered files. Select a part size to fit your transfer or storage limit. The default is 64 MiB (67,108,864 bytes). An individual audio file can span several parts.
+
+```sh
+vst-bench-ml export --manifest run/manifest.json --chunks parts --chunk-bytes 16777216
+```
+
+The destination must be new and outside the source dataset. The export preserves the original manifest bytes, ledgers, NPZ audio, and any detached manifest signature. Core v1 and v2 datasets use their respective ledger inventories. Each part has a SHA-256 entry in the ordered `SHA256SUMS` file. The writer streams audio and tar data to disk. The initial core verification still reads the manifest and ledger metadata into memory.
+
+To reconstruct the dataset on macOS or Linux, use Bash or Zsh and an empty destination. Download all parts and the checksum file from the same export. Stop if any check fails.
+
+```sh
+(
+  set -e -o pipefail
+  cd parts
+  shasum -a 256 -c SHA256SUMS
+  mkdir ../restored
+  # Some tar readers finish before consuming the final padding.
+  while read -r digest part; do cat "$part" || exit 1; done < SHA256SUMS |
+    (tar -xf - -C ../restored && cat >/dev/null)
+  vst-bench-ml verify --manifest ../restored/manifest.json
+)
+```
+
+The zero-padded names sort in stream order. To list members as a stream, use `cat parts/part-*.tarpart | tar -tf -`. Each part holds a byte range of the same archive. For a signed dataset, use the usual `verify --allowed-signers` option with an independently obtained signers file after reconstruction. The transport checksums detect damaged parts; the sealed manifest binds the dataset contents.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Export a verified core dataset as size-limited parts of a POSIX tar stream with SHA-256 checksums using `vst-bench-ml export --chunks DIR`.
+
 ## 0.2.0
 
 - Manifest schema `vst-bench-ml.provenance/v2`: every planned render attempt now
