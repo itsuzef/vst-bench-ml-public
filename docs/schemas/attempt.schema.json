@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Core v2 planned attempt (one attempts.jsonl row)",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "patch_id",
+        "signal",
+        "tier",
+        "param_vector",
+        "index",
+        "attempt_id",
+        "disposition",
+        "raw_output",
+        "output"
+      ],
+      "properties": {
+        "patch_id": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "param_vector": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "disposition": {
+          "const": "kept"
+        },
+        "raw_output": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "patch_id",
+        "signal",
+        "tier",
+        "param_vector",
+        "index",
+        "attempt_id",
+        "disposition",
+        "raw_output",
+        "event_sequence",
+        "reason"
+      ],
+      "properties": {
+        "patch_id": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "param_vector": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "disposition": {
+          "const": "dropped"
+        },
+        "raw_output": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "patch_id",
+        "signal",
+        "tier",
+        "param_vector",
+        "index",
+        "attempt_id",
+        "disposition",
+        "event_sequence",
+        "stage",
+        "error_type"
+      ],
+      "properties": {
+        "patch_id": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "param_vector": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "disposition": {
+          "const": "failed"
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stage": {
+          "type": "string"
+        },
+        "error_type": {
+          "type": "string"
+        },
+        "raw_output": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "patch_id",
+        "signal",
+        "tier",
+        "param_vector",
+        "index",
+        "attempt_id",
+        "disposition"
+      ],
+      "properties": {
+        "patch_id": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "param_vector": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "disposition": {
+          "const": "not_attempted"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

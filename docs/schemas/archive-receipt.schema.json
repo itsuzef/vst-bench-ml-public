@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release archive export receipt",
+  "type": "object",
+  "required": [
+    "status",
+    "host_has_uncommitted_changes",
+    "package_source",
+    "host_source",
+    "archives"
+  ],
+  "properties": {
+    "status": {
+      "const": "local-unpublished-candidate"
+    },
+    "host_has_uncommitted_changes": {
+      "type": "boolean"
+    },
+    "package_source": {
+      "type": "object",
+      "required": [
+        "schema",
+        "upstream_commit",
+        "project",
+        "manifest_sha256",
+        "files_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "vst-bench.source-archive/v1"
+        },
+        "upstream_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "project": {
+          "enum": [
+            "vst-bench-ml",
+            "vst-bench-dataset-host"
+          ]
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "files_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "host_source": {
+      "type": "object",
+      "required": [
+        "schema",
+        "upstream_commit",
+        "project",
+        "manifest_sha256",
+        "files_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "vst-bench.source-archive/v1"
+        },
+        "upstream_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "project": {
+          "enum": [
+            "vst-bench-ml",
+            "vst-bench-dataset-host"
+          ]
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "files_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "archives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

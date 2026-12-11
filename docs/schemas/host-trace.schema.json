@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native fixture, Vital or u-he host trace row",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "attempt_id",
+        "requested_parameters",
+        "stage",
+        "schema",
+        "outcome",
+        "started_at_utc",
+        "completed_at_utc",
+        "retry_count",
+        "midi_events_sha256",
+        "parameter_readback",
+        "reset_policy",
+        "output"
+      ],
+      "properties": {
+        "attempt_id": {
+          "type": "string"
+        },
+        "requested_parameters": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "stage": {
+          "const": "render"
+        },
+        "schema": {
+          "enum": [
+            "method-fixture.render-trace/v1",
+            "vital.render-trace/v1",
+            "uhe.render-trace/v1"
+          ]
+        },
+        "outcome": {
+          "const": "rendered"
+        },
+        "started_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "midi_events_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parameter_readback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "parameter_id",
+              "value"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "parameter_id": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "reset_policy": {
+          "type": "object"
+        },
+        "output": {
+          "type": "object",
+          "required": [
+            "name",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "attempt_id",
+        "requested_parameters",
+        "stage",
+        "schema",
+        "outcome",
+        "error_code",
+        "message"
+      ],
+      "properties": {
+        "attempt_id": {
+          "type": "string"
+        },
+        "requested_parameters": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "stage": {
+          "const": "render"
+        },
+        "schema": {
+          "const": "vital.render-trace/v1"
+        },
+        "outcome": {
+          "const": "failed"
+        },
+        "error_code": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  ]
+}

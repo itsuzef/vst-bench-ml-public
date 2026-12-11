@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RO-Crate 1.1 metadata emitted by the core exporter",
+  "type": "object",
+  "required": [
+    "@context",
+    "@graph"
+  ],
+  "properties": {
+    "@context": {
+      "const": [
+        "https://w3id.org/ro/crate/1.1/context",
+        {
+          "sha256": "http://schema.org/sha256"
+        }
+      ]
+    },
+    "@graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "@id",
+          "@type"
+        ],
+        "properties": {
+          "@id": {
+            "type": "string"
+          },
+          "@type": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 2,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "@id",
+              "conformsTo",
+              "about"
+            ],
+            "properties": {
+              "@id": {
+                "const": "ro-crate-metadata.json"
+              },
+              "conformsTo": {
+                "type": "object",
+                "required": [
+                  "@id"
+                ],
+                "properties": {
+                  "@id": {
+                    "const": "https://w3id.org/ro/crate/1.1"
+                  }
+                }
+              },
+              "about": {
+                "type": "object",
+                "required": [
+                  "@id"
+                ],
+                "properties": {
+                  "@id": {
+                    "const": "./"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "@id",
+              "@type",
+              "hasPart"
+            ],
+            "properties": {
+              "@id": {
+                "const": "./"
+              },
+              "@type": {
+                "const": "Dataset"
+              },
+              "hasPart": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "@id"
+                  ],
+                  "properties": {
+                    "@id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

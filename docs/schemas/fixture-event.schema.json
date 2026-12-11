@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fixture-finalized failures.jsonl row",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "sequence",
+        "kind",
+        "outcome",
+        "stage",
+        "code",
+        "final_disposition",
+        "attempt_id",
+        "record_id",
+        "patch_id",
+        "signal_id",
+        "plan_id",
+        "host_identity_sha256",
+        "plugin_identity_sha256",
+        "parameter_identity_sha256",
+        "midi_events_sha256",
+        "started_at_utc",
+        "completed_at_utc",
+        "reason",
+        "retry_count",
+        "parameter_readback",
+        "reset_policy",
+        "partial_artifacts",
+        "normalization_path"
+      ],
+      "properties": {
+        "schema": {
+          "const": "vst-bench-ml.attempt-ledger/v1"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "render_attempt"
+        },
+        "outcome": {
+          "const": "kept"
+        },
+        "stage": {
+          "const": "finalized"
+        },
+        "code": {
+          "const": "KEPT"
+        },
+        "final_disposition": {
+          "const": "kept"
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "patch_id": {
+          "type": "string"
+        },
+        "signal_id": {
+          "type": "string"
+        },
+        "plan_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "host_identity_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "plugin_identity_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parameter_identity_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "midi_events_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "started_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "const": null
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parameter_readback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "parameter_id",
+              "value"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "parameter_id": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "reset_policy": {
+          "type": "object"
+        },
+        "partial_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "normalization_path": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "sequence",
+        "kind",
+        "outcome",
+        "final_disposition",
+        "case_id",
+        "stage",
+        "code",
+        "observed_at_utc",
+        "return_code",
+        "evidence_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "vst-bench-ml.attempt-ledger/v1"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "const": "negative_case"
+        },
+        "outcome": {
+          "const": "expected_rejection"
+        },
+        "final_disposition": {
+          "const": "expected_pass"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "observed_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "return_code": {
+          "type": "integer"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fixture MIDI events bound to the host trace",
+  "type": "object",
+  "required": [
+    "schema",
+    "sample_rate",
+    "num_samples",
+    "signals"
+  ],
+  "properties": {
+    "schema": {
+      "const": "method-fixture.midi-bank/v1"
+    },
+    "sample_rate": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "num_samples": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "type",
+            "sample_position",
+            "channel",
+            "note"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "note_on",
+                "note_off"
+              ]
+            },
+            "sample_position": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "channel": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "velocity": {
+              "type": "number"
+            }
+          },
+          "if": {
+            "properties": {
+              "type": {
+                "const": "note_on"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "velocity"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

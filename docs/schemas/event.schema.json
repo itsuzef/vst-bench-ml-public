@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Core drop or failure (one failures.jsonl row)",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "sequence",
+        "observed_at",
+        "patch_id",
+        "tier",
+        "status",
+        "stage",
+        "signal",
+        "reason"
+      ],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "patch_id": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "status": {
+          "const": "drop"
+        },
+        "stage": {
+          "const": "process"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "sequence",
+        "observed_at",
+        "patch_id",
+        "tier",
+        "status",
+        "stage",
+        "signal",
+        "error_type",
+        "message"
+      ],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "patch_id": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "status": {
+          "const": "failure"
+        },
+        "stage": {
+          "enum": [
+            "render_or_process",
+            "set_parameters"
+          ]
+        },
+        "signal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error_type": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

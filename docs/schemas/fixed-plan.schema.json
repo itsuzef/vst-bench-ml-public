@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "External plan for native profile checks",
+  "type": "array",
+  "items": {
+    "type": "array",
+    "prefixItems": [
+      {
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[0-9]+$"
+        },
+        "additionalProperties": {
+          "type": "number"
+        }
+      }
+    ],
+    "minItems": 2,
+    "maxItems": 2
+  }
+}

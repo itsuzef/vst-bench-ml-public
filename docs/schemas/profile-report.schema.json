@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vital or u-he native profile exercise report",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "all-kept",
+        "mixed",
+        "scope",
+        "hashes"
+      ],
+      "properties": {
+        "all-kept": {
+          "type": "object",
+          "required": [
+            "outcomes",
+            "tamper_cases_rejected",
+            "host",
+            "plugin"
+          ],
+          "properties": {
+            "outcomes": {
+              "type": "object",
+              "required": [
+                "kept",
+                "dropped",
+                "failures"
+              ],
+              "properties": {
+                "kept": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "dropped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failures": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "tamper_cases_rejected": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "host": {
+              "type": "object",
+              "required": [
+                "protocol_version",
+                "source_repository",
+                "source_commit",
+                "build_configuration",
+                "executable_sha256"
+              ],
+              "properties": {
+                "protocol_version": {
+                  "type": "string"
+                },
+                "source_repository": {
+                  "type": "string"
+                },
+                "source_commit": {
+                  "type": "string"
+                },
+                "build_configuration": {
+                  "type": "string"
+                },
+                "executable_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "plugin": {
+              "type": "object",
+              "required": [
+                "path",
+                "format",
+                "name",
+                "vendor",
+                "identifier",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "vendor": {
+                  "type": "string"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "mixed": {
+          "type": "object",
+          "required": [
+            "outcomes",
+            "tamper_cases_rejected",
+            "host",
+            "plugin"
+          ],
+          "properties": {
+            "outcomes": {
+              "type": "object",
+              "required": [
+                "kept",
+                "dropped",
+                "failures"
+              ],
+              "properties": {
+                "kept": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "dropped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failures": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "tamper_cases_rejected": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "host": {
+              "type": "object",
+              "required": [
+                "protocol_version",
+                "source_repository",
+                "source_commit",
+                "build_configuration",
+                "executable_sha256"
+              ],
+              "properties": {
+                "protocol_version": {
+                  "type": "string"
+                },
+                "source_repository": {
+                  "type": "string"
+                },
+                "source_commit": {
+                  "type": "string"
+                },
+                "build_configuration": {
+                  "type": "string"
+                },
+                "executable_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "plugin": {
+              "type": "object",
+              "required": [
+                "path",
+                "format",
+                "name",
+                "vendor",
+                "identifier",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "vendor": {
+                  "type": "string"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "scope": {
+          "type": "string"
+        },
+        "hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "identity",
+        "fixed_output_values",
+        "comparisons",
+        "stored_comparisons",
+        "negative_cases_rejected",
+        "scope",
+        "hashes"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fixed_output_values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "wav_bytes_equal",
+              "pcm_equal",
+              "max_abs_difference",
+              "rms_difference",
+              "raw_rms"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "wav_bytes_equal": {
+                "type": "boolean"
+              },
+              "pcm_equal": {
+                "type": "boolean"
+              },
+              "max_abs_difference": {
+                "type": "number"
+              },
+              "rms_difference": {
+                "type": "number"
+              },
+              "raw_rms": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "stored_comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "bytes_equal"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "bytes_equal": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "negative_cases_rejected": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "string"
+        },
+        "hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}

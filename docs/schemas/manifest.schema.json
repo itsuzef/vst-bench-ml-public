@@ -1,0 +1,1155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sealed core or fixture-finalized manifest (v1 or v2)",
+  "type": "object",
+  "required": [
+    "schema",
+    "identities",
+    "request",
+    "integrity",
+    "observation",
+    "outcomes",
+    "record_schema",
+    "artifacts"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "vst-bench-ml.provenance/v1",
+        "vst-bench-ml.provenance/v2"
+      ]
+    },
+    "identities": {
+      "type": "object",
+      "required": [
+        "package",
+        "host",
+        "plugin",
+        "parameters",
+        "environment",
+        "dependencies",
+        "rng",
+        "normalization"
+      ],
+      "properties": {
+        "package": {
+          "type": "object",
+          "required": [
+            "distribution",
+            "version",
+            "python_sources_sha256"
+          ],
+          "properties": {
+            "distribution": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "python_sources_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "python_source_files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            },
+            "wheel_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "source_archive": {
+              "type": "object",
+              "required": [
+                "schema",
+                "upstream_commit",
+                "project",
+                "manifest_sha256",
+                "files_sha256"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "vst-bench.source-archive/v1"
+                },
+                "upstream_commit": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "project": {
+                  "enum": [
+                    "vst-bench-ml",
+                    "vst-bench-dataset-host"
+                  ]
+                },
+                "manifest_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "files_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "wheel_record": {
+              "type": "object",
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "installed_distribution": {
+              "type": "object",
+              "required": [
+                "distribution",
+                "version"
+              ],
+              "properties": {
+                "distribution": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              }
+            },
+            "wheel_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "git_tree_listing_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "host": {
+          "type": "object",
+          "required": [
+            "protocol_version",
+            "source_repository",
+            "source_commit",
+            "build_configuration",
+            "executable_sha256"
+          ],
+          "properties": {
+            "protocol_version": {
+              "type": "string"
+            },
+            "source_repository": {
+              "type": "string"
+            },
+            "source_commit": {
+              "type": "string"
+            },
+            "build_configuration": {
+              "type": "string"
+            },
+            "executable_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "source_archive": {
+              "type": "object",
+              "required": [
+                "schema",
+                "upstream_commit",
+                "project",
+                "manifest_sha256",
+                "files_sha256"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "vst-bench.source-archive/v1"
+                },
+                "upstream_commit": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "project": {
+                  "enum": [
+                    "vst-bench-ml",
+                    "vst-bench-dataset-host"
+                  ]
+                },
+                "manifest_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "files_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "source_dirty": {
+              "type": "boolean"
+            }
+          }
+        },
+        "plugin": {
+          "type": "object",
+          "required": [
+            "path",
+            "format",
+            "name",
+            "vendor",
+            "identifier",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "vendor": {
+              "type": "string"
+            },
+            "identifier": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "required": [
+            "source_sha256",
+            "plugin",
+            "parameters_sha256",
+            "parameter_count"
+          ],
+          "properties": {
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "plugin": {
+              "type": "string"
+            },
+            "parameters_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "parameter_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ordered_definitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "index",
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "index": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "float",
+                      "int",
+                      "choice",
+                      "bool"
+                    ]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "group": {
+                    "type": "string"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "choices": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "default_norm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "audio_irrelevant": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "ordered_definitions_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "observed_readback": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "attempt_id",
+                  "values"
+                ],
+                "properties": {
+                  "attempt_id": {
+                    "type": "string"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "index",
+                        "parameter_id",
+                        "value"
+                      ],
+                      "properties": {
+                        "index": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "parameter_id": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "required": [
+            "python_version",
+            "python_implementation",
+            "operating_system",
+            "operating_system_release",
+            "architecture",
+            "python_executable_sha256"
+          ],
+          "properties": {
+            "python_version": {
+              "type": "string"
+            },
+            "python_implementation": {
+              "type": "string"
+            },
+            "operating_system": {
+              "type": "string"
+            },
+            "operating_system_release": {
+              "type": "string"
+            },
+            "architecture": {
+              "type": "string"
+            },
+            "python_executable_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "dependencies": {
+          "type": "object",
+          "required": [
+            "items",
+            "sha256"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "distribution",
+                  "version"
+                ],
+                "properties": {
+                  "distribution": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "lock_verification": {
+              "type": "object",
+              "required": [
+                "schema",
+                "lock_filename",
+                "lock_bytes",
+                "lock_sha256",
+                "items",
+                "items_sha256",
+                "skipped"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "vst-bench-ml.dependency-lock/v1"
+                },
+                "lock_filename": {
+                  "type": "string"
+                },
+                "lock_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "lock_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "distribution",
+                      "locked_version",
+                      "version"
+                    ],
+                    "properties": {
+                      "distribution": {
+                        "type": "string"
+                      },
+                      "locked_version": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "items_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "skipped": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "distribution",
+                      "locked_version",
+                      "marker"
+                    ],
+                    "properties": {
+                      "distribution": {
+                        "type": "string"
+                      },
+                      "locked_version": {
+                        "type": "string"
+                      },
+                      "marker": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lock_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "native_libraries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "distribution",
+                  "version",
+                  "artifact",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "distribution": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "artifact": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rng": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "seed_derivation",
+            "master_seed",
+            "plan_sha256"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string"
+            },
+            "seed_derivation": {
+              "type": "string"
+            },
+            "master_seed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "plan_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "requested_patches": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "plan_patches": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "normalization": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "implementation",
+            "dependency",
+            "target_lufs"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string"
+            },
+            "implementation": {
+              "type": "string"
+            },
+            "dependency": {
+              "type": "object",
+              "required": [
+                "distribution",
+                "version"
+              ],
+              "properties": {
+                "distribution": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              }
+            },
+            "target_lufs": {
+              "type": "number"
+            }
+          }
+        },
+        "midi_bank": {
+          "type": "object",
+          "required": [
+            "schema",
+            "filename",
+            "bytes",
+            "sha256",
+            "signals"
+          ],
+          "properties": {
+            "schema": {
+              "const": "method-fixture.midi-bank/v1"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "signals": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "requested_patches",
+        "signals",
+        "signal_mode",
+        "sample_rate",
+        "seconds",
+        "keep_bad",
+        "excluded_groups"
+      ],
+      "properties": {
+        "requested_patches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signal_mode": {
+          "enum": [
+            "all",
+            "cycle"
+          ]
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "keep_bad": {
+          "type": "boolean"
+        },
+        "excluded_groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "payload_sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "started_at",
+        "completed_at",
+        "status"
+      ],
+      "properties": {
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed"
+          ]
+        }
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "required": [
+        "kept",
+        "dropped",
+        "failures"
+      ],
+      "properties": {
+        "kept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "record_schema": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "records",
+        "failure_ledger",
+        "outputs",
+        "outputs_sha256"
+      ],
+      "properties": {
+        "records": {
+          "type": "object",
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "failure_ledger": {
+          "type": "object",
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "outputs_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "attempt_ledger": {
+          "type": "object",
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "attempts": {
+      "type": "object",
+      "required": [
+        "planned",
+        "kept",
+        "dropped",
+        "failed",
+        "not_attempted"
+      ],
+      "properties": {
+        "planned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_attempted": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "identity_checks": {
+      "type": "object",
+      "required": [
+        "package_observed",
+        "comparisons",
+        "expected",
+        "result"
+      ],
+      "properties": {
+        "package_observed": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "plugin_sha256"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "vst-bench.path-tree-sha256/v1"
+            },
+            "plugin_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sources",
+              "subject",
+              "value"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "subject": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "source_name",
+                "sha256",
+                "content"
+              ],
+              "properties": {
+                "source_name": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "content": {
+                  "type": "object"
+                }
+              }
+            }
+          ]
+        },
+        "result": {
+          "enum": [
+            "matched-expected",
+            "no-expected-identities"
+          ]
+        }
+      }
+    },
+    "render": {
+      "type": "object",
+      "required": [
+        "sample_rate",
+        "sample_count",
+        "requested_count",
+        "rendered_count",
+        "kept_count",
+        "dropped_count",
+        "failed_count",
+        "reset_policy"
+      ],
+      "properties": {
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requested_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rendered_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kept_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reset_policy": {
+          "type": "object"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "negative_case_ids"
+      ],
+      "properties": {
+        "negative_case_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "schema": {
+        "const": "vst-bench-ml.provenance/v2"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "attempts",
+      "identity_checks"
+    ],
+    "properties": {
+      "artifacts": {
+        "required": [
+          "attempt_ledger"
+        ]
+      },
+      "identities": {
+        "properties": {
+          "rng": {
+            "required": [
+              "requested_patches",
+              "plan_patches"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "artifacts": {
+        "not": {
+          "required": [
+            "attempt_ledger"
+          ]
+        }
+      }
+    }
+  },
+  "dependentRequired": {
+    "render": [
+      "validation"
+    ],
+    "validation": [
+      "render"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "render"
+        ]
+      },
+      "then": {
+        "properties": {
+          "identities": {
+            "required": [
+              "midi_bank"
+            ],
+            "properties": {
+              "parameters": {
+                "required": [
+                  "ordered_definitions",
+                  "ordered_definitions_sha256",
+                  "observed_readback"
+                ]
+              },
+              "dependencies": {
+                "required": [
+                  "lock_sha256",
+                  "native_libraries"
+                ]
+              },
+              "package": {
+                "required": [
+                  "wheel_sha256",
+                  "wheel_record"
+                ]
+              }
+            }
+          },
+          "outcomes": {
+            "required": [
+              "attempted",
+              "rendered"
+            ],
+            "properties": {
+              "attempted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rendered": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

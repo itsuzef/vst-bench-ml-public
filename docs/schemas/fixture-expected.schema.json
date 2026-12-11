@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fixture reference outputs and execution pins",
+  "type": "object",
+  "required": [
+    "schema",
+    "midi_bank_sha256",
+    "plan_sha256",
+    "observed_stack",
+    "outcomes",
+    "outputs",
+    "package",
+    "rendered_count",
+    "request",
+    "required_negative_cases"
+  ],
+  "properties": {
+    "schema": {
+      "const": "method-fixture.expected-output/v1"
+    },
+    "midi_bank_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "observed_stack": {
+      "type": "object"
+    },
+    "outcomes": {
+      "type": "object",
+      "required": [
+        "kept",
+        "dropped",
+        "failures"
+      ],
+      "properties": {
+        "kept": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "package": {
+      "type": "object"
+    },
+    "rendered_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "request": {
+      "type": "object"
+    },
+    "required_negative_cases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

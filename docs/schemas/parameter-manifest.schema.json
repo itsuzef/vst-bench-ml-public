@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Typed parameter manifest for rendering",
+  "type": "object",
+  "required": [
+    "plugin",
+    "params"
+  ],
+  "properties": {
+    "plugin": {
+      "type": "string"
+    },
+    "params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "name",
+          "type"
+        ],
+        "properties": {
+          "index": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "float",
+              "int",
+              "choice",
+              "bool"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "choices": {
+            "type": "array",
+            "items": {}
+          },
+          "default_norm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "audio_irrelevant": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source": {
+      "type": "string"
+    },
+    "param_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

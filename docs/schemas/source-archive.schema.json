@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release source snapshot inventory",
+  "type": "object",
+  "required": [
+    "schema",
+    "project",
+    "upstream_commit",
+    "files",
+    "files_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vst-bench.source-archive/v1"
+    },
+    "project": {
+      "enum": [
+        "vst-bench-ml",
+        "vst-bench-dataset-host"
+      ]
+    },
+    "upstream_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "files_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

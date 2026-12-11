@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Core kept observation (one records.jsonl row)",
+  "type": "object",
+  "required": [
+    "patch_id",
+    "signal",
+    "tier",
+    "param_vector",
+    "audio_path",
+    "output",
+    "sample_rate",
+    "num_samples",
+    "observed_at",
+    "quality",
+    "in_lufs"
+  ],
+  "properties": {
+    "patch_id": {
+      "type": "string"
+    },
+    "signal": {
+      "type": "string"
+    },
+    "tier": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "param_vector": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "audio_path": {
+      "type": "string"
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "sample_rate": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "num_samples": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "rms_dbfs",
+        "ac_rms_dbfs",
+        "dc_offset",
+        "clip_fraction",
+        "silent",
+        "clipped"
+      ],
+      "properties": {
+        "rms_dbfs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ac_rms_dbfs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dc_offset": {
+          "type": "number"
+        },
+        "clip_fraction": {
+          "type": "number"
+        },
+        "silent": {
+          "type": "boolean"
+        },
+        "clipped": {
+          "type": "boolean"
+        }
+      }
+    },
+    "in_lufs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

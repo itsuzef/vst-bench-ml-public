@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "W3C PROV-JSON emitted by the core exporter",
+  "type": "object",
+  "required": [
+    "prefix",
+    "entity",
+    "activity",
+    "agent"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "object",
+      "required": [
+        "vbm",
+        "data"
+      ],
+      "properties": {
+        "vbm": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      },
+      "required": [
+        "data:manifest",
+        "data:plan",
+        "data:plugin",
+        "data:parameter-definitions"
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      },
+      "required": [
+        "data:run"
+      ]
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      },
+      "required": [
+        "data:package",
+        "data:host"
+      ]
+    },
+    "wasGeneratedBy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:entity",
+          "prov:activity"
+        ],
+        "properties": {
+          "prov:entity": {
+            "type": "string"
+          },
+          "prov:activity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "used": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:activity",
+          "prov:entity"
+        ],
+        "properties": {
+          "prov:activity": {
+            "type": "string"
+          },
+          "prov:entity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wasAssociatedWith": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:activity",
+          "prov:agent"
+        ],
+        "properties": {
+          "prov:activity": {
+            "type": "string"
+          },
+          "prov:agent": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wasAttributedTo": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:entity",
+          "prov:agent"
+        ],
+        "properties": {
+          "prov:entity": {
+            "type": "string"
+          },
+          "prov:agent": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wasDerivedFrom": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:generatedEntity",
+          "prov:usedEntity"
+        ],
+        "properties": {
+          "prov:generatedEntity": {
+            "type": "string"
+          },
+          "prov:usedEntity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wasInformedBy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:informed",
+          "prov:informant"
+        ],
+        "properties": {
+          "prov:informed": {
+            "type": "string"
+          },
+          "prov:informant": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hadMember": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prov:collection",
+          "prov:entity"
+        ],
+        "properties": {
+          "prov:collection": {
+            "type": "string"
+          },
+          "prov:entity": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

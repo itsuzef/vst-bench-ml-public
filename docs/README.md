@@ -13,3 +13,6 @@ This is separate from fixture conformance and from Pedalboard repeatability test
 For integration work, read [the architecture](DESIGN.md) and
 [the companion protocol](https://github.com/itsuzef/vst-bench-dataset-host-public/blob/main/docs/PROTOCOL.md).
 For development, see [release checks](RELEASE.md) and [source history](HISTORY.md).
+
+The [JSON Schema index](schemas/README.md) maps dataset files, provenance exports
+and companion evidence to their machine-readable formats.

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Companion observed dependency lock",
+  "type": "object",
+  "required": [
+    "schema",
+    "lock_filename",
+    "lock_bytes",
+    "lock_sha256",
+    "items",
+    "items_sha256",
+    "skipped"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vst-bench-ml.dependency-lock/v1"
+    },
+    "lock_filename": {
+      "type": "string"
+    },
+    "lock_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "distribution",
+          "locked_version",
+          "version"
+        ],
+        "properties": {
+          "distribution": {
+            "type": "string"
+          },
+          "locked_version": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "items_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "distribution",
+          "locked_version",
+          "marker"
+        ],
+        "properties": {
+          "distribution": {
+            "type": "string"
+          },
+          "locked_version": {
+            "type": "string"
+          },
+          "marker": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
