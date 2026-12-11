@@ -65,6 +65,12 @@ python -c "from prov.model import ProvDocument as D; print(D.deserialize('prov.j
 
 ## Chunked dataset export
 
+Install the development build used for the example in a separate virtual environment:
+
+```sh
+python -m pip install "git+https://github.com/itsuzef/vst-bench-ml-public.git@64331d857b98238edcd2cbf48cfe32c720330512"
+```
+
 The development CLI can write a verified core dataset as a single uncompressed POSIX tar stream split into numbered files. Select a part size to fit your transfer or storage limit. The default is 64 MiB (67,108,864 bytes). An individual audio file can span several parts.
 
 ```sh
