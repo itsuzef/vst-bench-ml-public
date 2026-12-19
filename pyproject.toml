@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vst-bench-ml"
-version = "0.2.1.dev0"
+version = "0.2.1"
 description = "Auditable audio-plugin dataset generation and offline integrity verification"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.4.1,<10", "ruff==0.12.0", "hatchling>=1.27,<2"]
+dev = ["jsonschema>=4.18,<5", "pytest>=8.4.1,<10", "ruff==0.12.0", "hatchling>=1.27,<2"]
 # Independent readers used only to test the RO-Crate and PROV exports.
 interop = ["prov>=2.0,<4", "rocrate>=0.13,<1", "roc-validator>=0.7,<1"]
 
@@ -46,6 +46,9 @@ Changelog = "https://github.com/itsuzef/vst-bench-ml-public/blob/main/CHANGELOG.
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vst_bench_ml"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/schemas" = "vst_bench_ml/schemas"
 
 [tool.hatch.build.targets.sdist]
 include = [

@@ -17,7 +17,9 @@ vst-bench-ml --help
 
 Alternatively, install a source checkout with `python -m pip install .`.
 
-Version 0.2.0 allows compatible dependency versions; version 0.1.1 retains its
+Version 0.2.1 adds [chunked dataset export](docs/INTEROP.md#chunked-dataset-export)
+and [JSON Schemas](docs/schemas/README.md) for provenance artifacts.
+Versions 0.2.0 and later allow compatible dependency versions; version 0.1.1 retains its
 original pins. CI targets ordinary
 wheel installation and package tests on Windows, Linux, and macOS (arm64 and
 Intel), across CPython 3.11–3.15. Native rendering and exact output-hash reproduction

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
+
+- Add [17 JSON Schemas](docs/schemas/README.md) for provenance artifacts, including v1 and v2 manifests, ledger rows, traces and exports.
 
 - Export a verified core dataset as size-limited parts of a POSIX tar stream with SHA-256 checksums using `vst-bench-ml export --chunks DIR`.
 

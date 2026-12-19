@@ -1,6 +1,6 @@
 # Provenance JSON Schemas
 
-These self-contained JSON Schema Draft 2020-12 documents describe files produced or consumed by vst-bench-ml 0.2.0 and companion host 0.2.3. The manifest schema also covers historical v1 datasets. For JSON Lines files, validate each line as a separate JSON object. An empty ledger has zero rows.
+These self-contained JSON Schema Draft 2020-12 documents describe files produced or consumed by vst-bench-ml (0.2.0 and 0.2.1) and the 0.2.3 companion host. The manifest schema also covers historical v1 datasets. For JSON Lines files, validate each line as a separate JSON object. An empty ledger has zero rows.
 
 | Artifact | Schema |
 |---|---|
@@ -16,6 +16,9 @@ These self-contained JSON Schema Draft 2020-12 documents describe files produced
 | Companion MIDI bank, expected fixture outputs, and dependency lock verification | [MIDI bank](midi-bank.schema.json), [reference outputs](fixture-expected.schema.json), [lock report](dependency-lock.schema.json) |
 | Native plugin exercise inputs and results | [fixed plan](fixed-plan.schema.json), [profile report](profile-report.schema.json) |
 | Release source inventories and archive receipts | [SOURCE-ARCHIVE.json](source-archive.schema.json), [archive receipt](archive-receipt.schema.json) |
+
+The 0.2.1 wheel includes this directory. To locate it after installation, run
+`python -c "from importlib.resources import files; print(files('vst_bench_ml') / 'schemas')"`.
 
 ## Validate locally
 
